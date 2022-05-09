@@ -39,3 +39,51 @@ webpack-demo
 |- /src
   |- index.js
 ```
+### ✨ lodash 설치
+`lodash`를 사용하기 위해 명령어를 사용하여 설치합니다.
+```
+npm i --save lodash
+```
+
+`src/index.js` 파일에서 `lodash`를 사용합니다.
+```
+import _ from 'lodash';
+
+function component() {
+  const element = document.createElement('div');
+  element.innerHTML = _.join(['Hello', 'webpack'], ' ');
+
+  return element;
+}
+
+document.body.appendChild(component());
+```
+`dist/index.html` 파일에 `main.js` 스크립트를 추가합니다.
+```
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Getting Started</title>
+  </head>
+  <body>
+    <script src="main.js"></script>
+  </body>
+</html>
+```
+### ✨ npx webpack
+`npx webpack`을 실행하여, 엔트리 포인트인 `src/index.js`를 통하여 아웃풋으로 `dist/main.js`를 생성하는지 확인합니다.
+
+🦥 Using a Configuration
+---
+웹팩 설정 파일을 생성합니다.
+```
+webpack-demo
+|- package.json
+|- package-lock.json
+|- webpack.config.js
+|- /dist
+  |- index.html
+|- /src
+  |- index.js
+```
