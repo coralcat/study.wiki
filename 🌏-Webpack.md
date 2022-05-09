@@ -71,7 +71,7 @@ document.body.appendChild(component());
   </body>
 </html>
 ```
-### ✨ npx webpack
+### ✨ npx webpack 실행
 `npx webpack`을 실행하여, 엔트리 포인트인 `src/index.js`를 통하여 아웃풋으로 `dist/main.js`를 생성하는지 확인합니다.
 
 🦥 Using a Configuration
@@ -86,4 +86,37 @@ webpack-demo
   |- index.html
 |- /src
   |- index.js
+```
+`webpack.config.js` 파일에 다음과 같은 소스코드를 작성합니다.
+```
+const path = require('path');
+
+module.exports = {
+  entry: './src/index.js',
+  output: {
+    filename: 'main.js',
+    path: path.resolve(__dirname, 'dist'),
+  },
+};
+```
+새로운 설정파일을 이용하여 빌드를 재실행합니다.
+```
+npx webpack ---config webpack.config.js
+```
+
+🦥 NPM Scripts
+---
+✨ package.json
+```
+ {
+   "name": "webpack-demo",
+   "version": "1.0.0",
+   "description": "",
+   "private": true,
+   "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "webpack"
+   },
+```
 ```
