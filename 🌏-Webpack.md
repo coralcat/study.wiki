@@ -1,13 +1,12 @@
 🦥 Basic Setup
 ---
-### ✨ 웹팩 설치 및 환경설정
-웹팩을 설치할 디렉터리로 이동하여 다음과 같은 명령어로 웹팩을 설치합니다.
+### ✨ 웹팩 설치 및 기본설정
 ```
 npm init -y
 npm i -D webpack webpack-cli
 ```
-`root`폴더에 `index.html`을 `src`폴더에 `index.js` 파일을 생성합니다.
 
+`root`폴더에 `index.html`을, `src`폴더에는 `index.js` 파일을 생성합니다.
 ```
 webpack-demo
 |- package.json
@@ -17,8 +16,9 @@ webpack-demo
   |- index.js
 ```
 
-`main` 항목을 제거하고, 실수로 코드가 출시되는 것을 방지하기 위해 `package.json`을 다음과 같이 수정합니다.
-```
+#### 💾 package.json
+`main` 항목을 제거하고, 실수로 코드가 출시되는 것을 방지하기 위해 `private` 항목을 추가합니다.
+```json
  {
   ...
   "main": "index.js", // 제거: webpack에서 관리
@@ -40,13 +40,12 @@ webpack-demo
   |- index.js
 ```
 ### ✨ lodash 설치
-`lodash`를 사용하기 위해 명령어를 사용하여 설치합니다.
 ```
 npm i --save lodash
 ```
 
-`src/index.js` 파일에서 `lodash`를 사용합니다.
-```
+#### 💾 src/index.js
+```javascript
 import _ from 'lodash';
 
 function component() {
@@ -58,14 +57,12 @@ function component() {
 
 document.body.appendChild(component());
 ```
-`dist/index.html` 파일에 `main.js` 스크립트를 추가합니다.
-```
+#### 💾 dist/index.html
+`main.js` 스크립트를 추가합니다.
+```html
 <!DOCTYPE html>
 <html>
-  <head>
-    <meta charset="utf-8" />
-    <title>Getting Started</title>
-  </head>
+  ...
   <body>
     <script src="main.js"></script>
   </body>
@@ -87,8 +84,8 @@ webpack-demo
 |- /src
   |- index.js
 ```
-`webpack.config.js` 파일에 다음과 같은 소스코드를 작성합니다.
-```
+#### 💾 webpack.config.js
+```javascript
 const path = require('path');
 
 module.exports = {
@@ -99,24 +96,59 @@ module.exports = {
   },
 };
 ```
-새로운 설정파일을 이용하여 빌드를 재실행합니다.
+새로운 설정파일 `webpack.config.js`을 읽어오도록 하여 빌드를 재실행합니다.
 ```
-npx webpack ---config webpack.config.js
+npx webpack --config webpack.config.js
 ```
 
 🦥 NPM Scripts
 ---
-✨ package.json
+#### 💾 package.json
+스크립트를 추가하면 긴 명령어도 단축어를 사용하여 간단하게 실행할 수 있습니다.
+```json
+{
+  ...
+  "scripts": {
+    "build": "webpack" //추가
+  },
+  ...
+},
 ```
- {
-   "name": "webpack-demo",
-   "version": "1.0.0",
-   "description": "",
-   "private": true,
-   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "webpack"
-   },
+`npm run build`를 입력하여 실행합니다.
+
+🦥 Setup
+---
+`output`의 파일명을 변경해보겠습니다.
+
+`webpack.config.js`
+```javascript
+const path = require('path');
+
+module.exports = {
+  entry: './src/index.js',
+  output: {
+   filename: 'bundle.js',
+    path: path.resolve(__dirname, 'dist'),
+  },
+};
 ```
+`dist/index.html`
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Asset Management</title>
+  </head>
+  <body>
+    <script src="bundle.js"></script>
+  </body>
+</html>
+```
+
+🦥 Loading CSS
+---
+### ✨ 스타일로더 설치 및 기본설정
+```
+npm i -D style-loader css-loader
 ```
