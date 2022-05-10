@@ -69,7 +69,10 @@ document.body.appendChild(component());
 </html>
 ```
 ### ✨ npx webpack 실행
-`npx webpack`을 실행하여, 엔트리 포인트인 `src/index.js`를 통하여 아웃풋으로 `dist/main.js`를 생성하는지 확인합니다.
+```
+npx webpack
+```
+진입점 `src/index.js`를 통하여 `dist/main.js` 파일을 산출하는지 확인합니다.
 
 🦥 Using a Configuration
 ---
@@ -116,39 +119,107 @@ npx webpack --config webpack.config.js
 ```
 `npm run build`를 입력하여 실행합니다.
 
-🦥 Setup
----
-`output`의 파일명을 변경해보겠습니다.
-
-`webpack.config.js`
-```javascript
-const path = require('path');
-
-module.exports = {
-  entry: './src/index.js',
-  output: {
-   filename: 'bundle.js',
-    path: path.resolve(__dirname, 'dist'),
-  },
-};
-```
-`dist/index.html`
-```html
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <title>Asset Management</title>
-  </head>
-  <body>
-    <script src="bundle.js"></script>
-  </body>
-</html>
-```
-
 🦥 Loading CSS
 ---
 ### ✨ 스타일로더 설치 및 기본설정
 ```
 npm i -D style-loader css-loader
+```
+#### 💾 webpack.config.js
+- 모듈로더는 체인으로 연결 가능하며, 역순으로 실행됩니다.
+- 정규표현식을 사용하여 특정 파일을 찾아 로더에 전달합니다. 
+```javascript
+module.exports = {
+...
+  module: {
+    rules: [
+      {
+        test: /\.css$/i,
+        use: ['style-loader', 'css-loader'],
+      },
+    ],
+  },
+};
+```
+
+🦥 Loading Images
+---
+### ✨ Asset Modules
+webpack5부터 내장된 Asset Modules를 사용하여 쉽게 통합이 가능합니다.
+#### 💾 webpack.config.js
+```javascript
+...
+module: {
+  rules: [
+    ...
+    {
+      test: /\.(png|svg|jpg|jpeg|gif)$/i,
+      type: 'asset/resource',
+    },
+    {
+      test: /\.(woff|woff2|eot|ttf|otf)$/i,
+      type: 'asset/resource',
+    },
+  ],
+},
+```
+
+🦥 Loading Data
+---
+```
+npm i -D csv-loader xml-loader
+```
+> JSON 파일은 기본으로 지원됩니다.
+#### 💾 webpack.config.js
+```javascript
+...
+module: {
+  rules: [
+    ...
+    {
+      test: /\.(csv|tsv)$/i,
+      use: ['csv-loader'],
+    },
+    {
+      test: /\.xml$/i,
+      use: ['xml-loader'],
+    },
+  ],
+},
+```
+
+### ✨ Customize parser of JSON modules
+커스텀 파서를 사용하여 다앙한 파일을 JSON 모듈로 가져올 수 있습니다.
+```
+npm i -D toml yamljs json5
+```
+#### 💾 webpack.config.js
+```javascript
+...
+module: {
+  rules: [
+    ...
+    {
+      test: /\.toml$/i,
+      type: 'json',
+      parser: {
+        parse: toml.parse,
+      },
+    },
+    {
+      test: /\.yaml$/i,
+      type: 'json',
+      parser: {
+        parse: yaml.parse,
+      },
+    },
+    {
+      test: /\.json5$/i,
+      type: 'json',
+      parser: {
+        parse: json5.parse,
+      },
+    },
+  ],
+},
 ```
