@@ -142,7 +142,7 @@ module.exports = {
 };
 ```
 
-🦥 Loading Images
+🦥 Loading Images & Fonts
 ---
 ### ✨ Asset Modules
 webpack5부터 내장된 Asset Modules를 사용하여 쉽게 통합이 가능합니다.
